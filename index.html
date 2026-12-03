@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shifat Ahmed — Video Editor &amp; Colorist</title>
+  <meta name="description" content="Shifat Ahmed is a freelance video editor and colorist crafting brand films, music videos, documentaries and short-form content that holds attention and moves metrics.">
+  <meta property="og:title" content="Shifat Ahmed — Video Editor & Colorist">
+  <meta property="og:description" content="Raw footage, made divine. Brand films, music videos, documentaries and shorts that hold attention.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0d0b08">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-mark">SA</div>
+    <div class="loader-line"><span></span></div>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="nav-brand" href="#top" aria-label="Shifat Ahmed — home">
+      <span class="nav-monogram">S<i>·</i>A</span>
+      <span class="nav-name">Shifat&nbsp;Ahmed</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn btn-gold nav-cta" href="#contact">Start a project</a>
+    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <div class="nav-sheet" id="navSheet">
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="sheet-cta">Start a project</a>
+  </div>
+
+  <!-- ============ HERO : THE CREATION OF A FILM ============ -->
+  <section class="hero" id="top">
+    <div class="hero-pin" id="heroPin">
+
+      <div class="hero-art" id="heroArt" aria-hidden="true">
+        <img class="hand-layer hand-left" src="assets/hands.jpg" alt="" draggable="false">
+        <img class="hand-layer hand-right" src="assets/hands.jpg" alt="" draggable="false">
+        <div class="spark-veil" id="sparkVeil"></div>
+      </div>
+
+      <canvas id="sparkCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-copy" id="heroCopy">
+        <p class="hero-eyebrow reveal">Video Editor&nbsp;·&nbsp;Colorist&nbsp;·&nbsp;Storyteller</p>
+        <h1 class="hero-title">
+          <span class="hero-word"><span>S</span><span>H</span><span>I</span><span>F</span><span>A</span><span>T</span></span>
+          <span class="hero-word"><span>A</span><span>H</span><span>M</span><span>E</span><span>D</span></span>
+        </h1>
+        <p class="hero-sub reveal">Raw footage, made divine. I cut films that hold attention —
+          <em>every frame earning the next.</em></p>
+        <div class="hero-ctas reveal">
+          <a class="btn btn-gold magnetic" href="#reel" data-scroll>Watch the showreel</a>
+          <a class="btn btn-ghost magnetic" href="#contact" data-scroll>Start a project</a>
+        </div>
+        <p class="hero-trust reveal"><strong>120+</strong> projects&nbsp;&nbsp;✦&nbsp;&nbsp;<strong>40M+</strong> views generated&nbsp;&nbsp;✦&nbsp;&nbsp;creators &amp; brands, worldwide</p>
+      </div>
+
+      <div class="hero-reel" id="heroReel">
+        <p class="reel-caption"><span>✦</span> The Showreel <span>—</span> 2025 <span>✦</span></p>
+        <div class="reel-frame" id="reelFrame">
+          <video id="showreel" playsinline preload="metadata" poster="assets/thumb-frequency.jpg">
+            <source src="assets/showreel.mp4" type="video/mp4">
+          </video>
+          <button class="reel-play" id="reelPlay" aria-label="Play showreel">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor"/></svg>
+          </button>
+          <div class="reel-missing" id="reelMissing" hidden>
+            <p>Your showreel lives here.</p>
+            <small>Drop <code>assets/showreel.mp4</code> in — see README.</small>
+          </div>
+          <span class="frame-tick tick-tl" aria-hidden="true"></span>
+          <span class="frame-tick tick-tr" aria-hidden="true"></span>
+          <span class="frame-tick tick-bl" aria-hidden="true"></span>
+          <span class="frame-tick tick-br" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="hero-hint" id="heroHint" aria-hidden="true">
+        <span>Scroll</span>
+        <span class="hint-line"></span>
+        <span>the spark becomes the film</span>
+      </div>
+
+    </div>
+  </section>
+
+  <main>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Brand Films</span><i>✦</i><span>Music Videos</span><i>✦</i><span>Documentaries</span><i>✦</i><span>Shorts &amp; Reels</span><i>✦</i><span>Commercials</span><i>✦</i><span>Fashion Film</span><i>✦</i><span>Podcasts</span><i>✦</i>
+        <span>Brand Films</span><i>✦</i><span>Music Videos</span><i>✦</i><span>Documentaries</span><i>✦</i><span>Shorts &amp; Reels</span><i>✦</i><span>Commercials</span><i>✦</i><span>Fashion Film</span><i>✦</i><span>Podcasts</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ SELECTED WORK ============ -->
+    <section class="section" id="work">
+      <header class="section-head reveal">
+        <p class="kicker">I — Selected Work</p>
+        <h2>Every cut, a <em>decision</em></h2>
+        <p class="section-sub">Six pieces from the archive. Each labelled with the role I played, what shipped, and what it did.</p>
+      </header>
+
+      <div class="filters reveal" id="filters" role="tablist" aria-label="Filter work">
+        <button class="chip is-active" data-filter="all">All</button>
+        <button class="chip" data-filter="commercial">Commercial</button>
+        <button class="chip" data-filter="music">Music Video</button>
+        <button class="chip" data-filter="documentary">Documentary</button>
+        <button class="chip" data-filter="narrative">Narrative</button>
+        <button class="chip" data-filter="corporate">Corporate</button>
+        <button class="chip" data-filter="fashion">Fashion</button>
+      </div>
+
+      <div class="work-grid" id="workGrid">
+
+        <article class="work-card span-7" data-cat="commercial">
+          <a class="card-media" href="#contact" aria-label="Neon District — brand commercial">
+            <img src="assets/thumb-neon.jpg" alt="Still from Neon District — rain-soaked neon street at night" loading="lazy">
+            <span class="card-veil"></span>
+            <span class="card-arrow">View case →</span>
+          </a>
+          <div class="card-body">
+            <div class="card-top"><h3>Neon District</h3><span class="card-year">2025</span></div>
+            <p class="card-meta">Editor &amp; Colorist · 30s hero film + cutdowns · Premiere / DaVinci · 3-day turnaround</p>
+            <p class="card-result">2.1M views · +34% click-through for the brand</p>
+          </div>
+        </article>
+
+        <article class="work-card span-5" data-cat="documentary">
+          <a class="card-media" href="#contact" aria-label="Echoes of the Delta — documentary short">
+            <img src="assets/thumb-delta.jpg" alt="Still from Echoes of the Delta — fisherman on a misty river at golden hour" loading="lazy">
+            <span class="card-veil"></span>
+            <span class="card-arrow">View case →</span>
+          </a>
+          <div class="card-body">
+            <div class="card-top"><h3>Echoes of the Delta</h3><span class="card-year">2024</span></div>
+            <p class="card-meta">Editor · 18-min documentary · structure, pacing &amp; sound</p>
+            <p class="card-result">Official selection — two international festivals</p>
+          </div>
+        </article>
+
+        <article class="work-card span-5" data-cat="music">
+          <a class="card-media" href="#contact" aria-label="Midnight Frequency — music video">
+            <img src="assets/thumb-frequency.jpg" alt="Still from Midnight Frequency — singer silhouetted in red and gold stage light" loading="lazy">
+            <span class="card-veil"></span>
+            <span class="card-arrow">View case →</span>
+          </a>
+          <div class="card-body">
+            <div class="card-top"><h3>Midnight Frequency</h3><span class="card-year">2025</span></div>
+            <p class="card-meta">Editor &amp; Colorist · 3:42 music video · cut to the waveform</p>
+            <p class="card-result">890K views in the first week</p>
+          </div>
+        </article>
+
+        <article class="work-card span-7" data-cat="narrative">
+          <a class="card-media" href="#contact" aria-label="Vault — narrative short film">
+            <img src="assets/thumb-vault.jpg" alt="Still from Vault — lone figure in a shadowed corridor" loading="lazy">
+            <span class="card-veil"></span>
+            <span class="card-arrow">View case →</span>
+          </a>
+          <div class="card-body">
+            <div class="card-top"><h3>Vault</h3><span class="card-year">2024</span></div>
+            <p class="card-meta">Editor · 12-min short film · tension built in the timeline</p>
+            <p class="card-result">Festival circuit · “the edit is the suspense” — jury note</p>
+          </div>
+        </article>
+
+        <article class="work-card span-7" data-cat="corporate">
+          <a class="card-media" href="#contact" aria-label="Founders Cut — corporate brand film">
+            <img src="assets/thumb-founders.jpg" alt="Still from Founders Cut — founder interview in a glass office at dusk" loading="lazy">
+            <span class="card-veil"></span>
+            <span class="card-arrow">View case →</span>
+          </a>
+          <div class="card-body">
+            <div class="card-top"><h3>Founders Cut</h3><span class="card-year">2025</span></div>
+            <p class="card-meta">Editor · 4-min brand film · interview + b-roll weave</p>
+            <p class="card-result">+56% average watch time vs. the previous year’s film</p>
+          </div>
+        </article>
+
+        <article class="work-card span-5" data-cat="fashion">
+          <a class="card-media" href="#contact" aria-label="Solstice — fashion film">
+            <img src="assets/thumb-solstice.jpg" alt="Still from Solstice — model in sculptural outfit under warm studio light" loading="lazy">
+            <span class="card-veil"></span>
+            <span class="card-arrow">View case →</span>
+          </a>
+          <div class="card-body">
+            <div class="card-top"><h3>Solstice</h3><span class="card-year">2025</span></div>
+            <p class="card-meta">Editor &amp; Colorist · 16:9 + 9:16 campaign edits</p>
+            <p class="card-result">3.4M views across platforms</p>
+          </div>
+        </article>
+
+      </div>
+      <p class="work-note reveal">Metrics are placeholders ready to carry your real numbers — swap them in <code>index.html</code>.</p>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats" id="stats">
+      <div class="stats-grid">
+        <div class="stat reveal"><span class="stat-num" data-count="120" data-suffix="+">0</span><span class="stat-label">Projects delivered</span></div>
+        <div class="stat reveal"><span class="stat-num" data-count="40" data-suffix="M+">0</span><span class="stat-label">Views generated</span></div>
+        <div class="stat reveal"><span class="stat-num" data-count="30" data-suffix="+">0</span><span class="stat-label">Happy clients</span></div>
+        <div class="stat reveal"><span class="stat-num" data-count="48" data-suffix="h">0</span><span class="stat-label">Average turnaround</span></div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section" id="process">
+      <header class="section-head reveal">
+        <p class="kicker">II — The Process</p>
+        <h2>From <em>rough footage</em> to finished film</h2>
+        <p class="section-sub">A calm, four-movement workflow. You always know what happens next — and when it lands.</p>
+      </header>
+      <ol class="process-grid">
+        <li class="process-step reveal">
+          <span class="step-num">I</span>
+          <h3>The Brief</h3>
+          <p>A short call. Goals, audience, references, deadline. You leave with a timeline and a fixed quote — no surprises later.</p>
+        </li>
+        <li class="process-step reveal">
+          <span class="step-num">II</span>
+          <h3>The Assembly</h3>
+          <p>I comb every minute of your footage, pull the selects, and build the structure. You see the skeleton before the polish.</p>
+        </li>
+        <li class="process-step reveal">
+          <span class="step-num">III</span>
+          <h3>The Craft</h3>
+          <p>Rhythm, sound design, color grade, titles and motion graphics — the pass where footage starts to feel like film.</p>
+        </li>
+        <li class="process-step reveal">
+          <span class="step-num">IV</span>
+          <h3>The Landing</h3>
+          <p>Two rounds of revisions included. Delivered in every ratio you need — 16:9, 9:16, 1:1 — platform-ready, on time.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="quotes" id="testimonials">
+      <p class="kicker reveal">III — Word of Mouth</p>
+      <div class="quotes-grid">
+        <figure class="quote reveal">
+          <blockquote>“Shifat didn’t just cut our film — he found the story inside our footage. The final edit outperformed everything we’ve published.”</blockquote>
+          <figcaption><strong>Ayaan Rahman</strong><span>Founder, Northlight Studio</span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <blockquote>“Fastest turnaround I’ve worked with, and the pacing is unreal. Our retention graph literally changed shape after his first edit.”</blockquote>
+          <figcaption><strong>Priya Sen</strong><span>Creator, 800K subscribers</span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <blockquote>“He treats a 30-second ad like a short film. We’ve handed him every campaign since.”</blockquote>
+          <figcaption><strong>Marco Deluca</strong><span>Marketing Lead, Vela Agency</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="services">
+      <header class="section-head reveal">
+        <p class="kicker">IV — Services</p>
+        <h2>Choose your <em>scale</em></h2>
+        <p class="section-sub">Transparent starting points. Every project gets a fixed quote after a short brief.</p>
+      </header>
+      <div class="tiers">
+        <div class="tier reveal">
+          <p class="tier-name">Short-Form Engine</p>
+          <p class="tier-price">from $149 <span>/ video</span></p>
+          <ul>
+            <li>Reels, Shorts &amp; TikTok</li>
+            <li>Hooks engineered in the first 3 seconds</li>
+            <li>Captions, SFX &amp; pattern interrupts</li>
+            <li>24–48h turnaround</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact">Commission short-form</a>
+        </div>
+        <div class="tier tier-featured reveal">
+          <p class="tier-flag">Most commissioned</p>
+          <p class="tier-name">Signature Edit</p>
+          <p class="tier-price">from $490 <span>/ film</span></p>
+          <ul>
+            <li>YouTube films, brand videos, documentaries</li>
+            <li>Structure &amp; story consultation</li>
+            <li>Full color grade &amp; sound design</li>
+            <li>Two revision rounds included</li>
+          </ul>
+          <a class="btn btn-gold" href="#contact">Commission a film</a>
+        </div>
+        <div class="tier reveal">
+          <p class="tier-name">Full Production</p>
+          <p class="tier-price">custom <span>quote</span></p>
+          <ul>
+            <li>Creative direction through final master</li>
+            <li>Editing, motion graphics &amp; finishing</li>
+            <li>Multi-platform packaging</li>
+            <li>Retainers for ongoing channels</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact">Talk scope</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="about-grid">
+        <figure class="about-media reveal">
+          <img src="assets/about.jpg" alt="Shifat Ahmed's editing suite at night — timeline glowing on dual monitors" loading="lazy">
+          <figcaption>The desk where it happens</figcaption>
+        </figure>
+        <div class="about-copy">
+          <p class="kicker reveal">V — The Editor</p>
+          <h2 class="reveal">Shifat Ahmed</h2>
+          <p class="reveal">I’m a video editor and colorist who believes pacing is personality. For the past five years I’ve cut brand films, music videos, documentaries and short-form for creators and companies across four time zones — always chasing the same thing: an edit you stop scrolling for.</p>
+          <p class="reveal">My work is equal parts instinct and system: story structure first, then rhythm, then the grade that makes every frame feel intentional. Good editing is invisible — <em>you just can’t look away.</em></p>
+          <div class="about-cols reveal">
+            <div><h4>Toolkit</h4><p>Premiere Pro · After Effects · DaVinci Resolve · Audition</p></div>
+            <div><h4>Clients</h4><p>Creators · Agencies · Startups · Labels · Studios</p></div>
+          </div>
+          <a class="btn btn-ghost reveal" href="#contact">Work with me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq">
+      <header class="section-head reveal">
+        <p class="kicker">VI — Questions</p>
+        <h2>Before you <em>write</em></h2>
+      </header>
+      <div class="faq-list">
+        <details class="reveal">
+          <summary>How fast can you turn an edit around?<span>+</span></summary>
+          <p>Short-form lands in 24–48 hours. Signature films typically ship in 4–7 days depending on runtime and rounds. Rush delivery is possible — ask.</p>
+        </details>
+        <details class="reveal">
+          <summary>How do revisions work?<span>+</span></summary>
+          <p>Two full revision rounds are included in every quote. I structure the process so the big decisions happen early — so revisions stay surgical, not seismic.</p>
+        </details>
+        <details class="reveal">
+          <summary>How do I send you footage?<span>+</span></summary>
+          <p>Whatever you have: Drive, Dropbox, WeTransfer, Frame.io. I’ll confirm everything is readable before we start, and flag gaps early.</p>
+        </details>
+        <details class="reveal">
+          <summary>What do you need from me to start?<span>+</span></summary>
+          <p>A deadline, the footage, and three references you love. If you don’t have references, your brand guide or even a playlist that fits the mood works.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="contact-inner">
+        <p class="kicker reveal">VII — The Commission</p>
+        <h2 class="contact-title reveal">Let’s make something <em>divine</em></h2>
+        <p class="contact-sub reveal">Tell me what you’re making and when it needs to land. I reply within one business day.</p>
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="field-row">
+            <label class="field"><span>Name</span><input type="text" name="name" required autocomplete="name" placeholder="Your name"></label>
+            <label class="field"><span>Email</span><input type="email" name="email" required autocomplete="email" placeholder="you@studio.com"></label>
+          </div>
+          <label class="field"><span>Project type</span>
+            <select name="type">
+              <option>Short-form (Reels / Shorts / TikTok)</option>
+              <option>Signature edit (YouTube / brand film)</option>
+              <option>Documentary / narrative</option>
+              <option>Music video</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label class="field"><span>The brief</span><textarea name="message" rows="4" required placeholder="What are we making, and when does it need to land?"></textarea></label>
+          <button class="btn btn-gold btn-wide magnetic" type="submit">Send the brief</button>
+          <p class="form-note" id="formNote"></p>
+        </form>
+        <div class="contact-alt reveal">
+          <p>or write directly —</p>
+          <a class="contact-mail" href="mailto:hello@shifatahmed.com">hello@shifatahmed.com</a>
+          <div class="socials">
+            <a href="#" aria-label="Instagram">Instagram</a><i>✦</i>
+            <a href="#" aria-label="YouTube">YouTube</a><i>✦</i>
+            <a href="#" aria-label="Vimeo">Vimeo</a><i>✦</i>
+            <a href="#" aria-label="LinkedIn">LinkedIn</a><i>✦</i>
+            <a href="#" aria-label="Behance">Behance</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span class="footer-mark">S<i>·</i>A</span>
+    <p>Shifat Ahmed — Video Editor &amp; Colorist</p>
+    <p class="footer-fine">© <span id="year"></span> · Crafted frame by frame · <a href="#top" data-scroll>Back to the spark</a></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
