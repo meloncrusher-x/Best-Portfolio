@@ -84,6 +84,8 @@ code { font-family: ui-monospace, monospace; font-size: .85em; color: var(--acce
   color: var(--ink);
   box-shadow: 0 1px 0 var(--hairline);
 }
+.nav.over-dark { color: var(--paper); }
+.nav.over-dark.is-stuck { color: var(--ink); }
 .wordmark { font-family: var(--serif); font-weight: 500; font-size: 1.28rem; letter-spacing: .01em; }
 .nav-links { display: flex; gap: clamp(20px, 3.5vw, 44px); }
 .nav-links a {
@@ -97,46 +99,29 @@ code { font-family: ui-monospace, monospace; font-size: .85em; color: var(--acce
 .nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
 
 /* ============================================================
-   HERO — two marble panels over the sunlit valley
+   HERO — two marble statues above the sunlit valley
+   Full-bleed composition. On scroll the scene recedes and the
+   film emerges at the point where the fingertips meet.
    ============================================================ */
 
 .hero { height: 300vh; position: relative; background: var(--paper); }
 .hero-pin {
   position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
 }
 
-.stage {
-  position: relative;
-  width: 100vw; max-width: none;
-  aspect-ratio: 1672 / 941;
-  max-height: 78vh;
-  margin-top: -3vh;
-}
-@media (max-aspect-ratio: 3/4) {
-  .stage { aspect-ratio: 1232 / 1397; max-height: 62vh; max-width: 108vw; margin-top: -6vh; }
+.scene { position: absolute; inset: 0; }
+.scene picture, .scene-base {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 42%;
+  will-change: transform, opacity; user-select: none;
 }
 
-/* mobile: one seam-centred crop that dissolves on scroll */
-.panel-static { display: none; }
-@media (max-aspect-ratio: 3/4) {
-  .panel-static {
-    display: block; position: absolute; inset: 0;
-    width: 100%; height: 100%; object-fit: fill;
-    z-index: 3; will-change: transform, opacity; user-select: none;
-  }
-}
-
-/* the two sliding statue panels (desktop + tablet) */
-.panel {
-  display: block; position: absolute; top: 0; height: 100%;
-  width: 50.2%; object-fit: fill;
-  z-index: 3; will-change: transform; user-select: none;
-}
-.panel-left  { left: 0;  object-position: left center; }
-.panel-right { right: 0; object-position: right center; }
-@media (max-aspect-ratio: 3/4) {
-  .panel { display: none; }
+/* cinematic dim that lifts as the film takes over — never fully opaque,
+   so the statues and landscape stay framing the video at the edges */
+.scene-veil {
+  position: absolute; inset: 0; z-index: 1; opacity: 0;
+  background: radial-gradient(95% 85% at 50% 40%, rgba(28, 24, 19, .48) 0%, rgba(28, 24, 19, .62) 70%, rgba(28, 24, 19, .72) 100%);
+  will-change: opacity;
 }
 
 /* the emerging film */
@@ -148,11 +133,14 @@ code { font-family: ui-monospace, monospace; font-size: .85em; color: var(--acce
 }
 .showcase-media {
   display: block; position: relative;
-  width: min(66vw, 980px); aspect-ratio: 16 / 9;
+  width: min(72vw, 1020px); aspect-ratio: 16 / 9;
   overflow: hidden;
   box-shadow: 0 40px 90px rgba(20, 15, 10, .45);
   outline: 1px solid rgba(243, 238, 227, .5);
   outline-offset: -1px;
+}
+@media (max-aspect-ratio: 3/4) {
+  .showcase-media { width: min(84vw, 460px); }
 }
 .showcase-media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.01); transition: transform .8s var(--ease); }
 .showcase-media:hover img { transform: scale(1.045); }

@@ -17,64 +17,55 @@
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const narrow = window.matchMedia("(max-aspect-ratio: 3/4)");
 
   const root = document.documentElement;
   root.style.scrollPaddingTop = "96px";
 
   /* ------------------------------------------------------------
-     1. Hero — the two panels
+     1. Hero — one continuous cinematic sequence
+        The full landscape-with-statues composition recedes and the
+        film emerges at the point where the fingertips meet.
+        (When transparent statue cutouts + a clean landscape plate
+        become available, the base can be split into fixed landscape
+        + independent statue layers without changing this contract.)
      ------------------------------------------------------------ */
   const hero = document.querySelector(".hero");
-  const panelLeft = document.querySelector(".panel-left");
-  const panelRight = document.querySelector(".panel-right");
-  const panelStatic = document.querySelector(".panel-static");
+  const sceneBase = document.getElementById("sceneBase");
+  const sceneVeil = document.getElementById("sceneVeil");
   const showcase = document.getElementById("heroShowcase");
   const cue = document.getElementById("scrollCue");
 
   let heroLen = 1;
   let vh = window.innerHeight;
   let heroActive = true;
+  let lastP = 0;
 
   const measureHero = () => {
     vh = window.innerHeight;
     heroLen = hero ? Math.max(hero.offsetHeight - vh, 1) : 1;
   };
 
-  const paintShowcase = (p) => {
-    const rise = ss(p, 0.15, 0.72);
-    const opacity = easeOutCubic(rise);
-    const scale = 0.62 + 0.38 * easeOutCubic(rise);
-    if (!showcase) return;
-    showcase.style.opacity = opacity.toFixed(3);
-    showcase.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(4)})`;
-    showcase.style.pointerEvents = opacity > 0.5 ? "auto" : "none";
-  };
-
   const paintHero = (p) => {
-    if (narrow.matches) {
-      /* mobile: single seam-centred crop dissolves as the film rises */
-      if (panelStatic) {
-        const gone = ss(p, 0.06, 0.55);
-        panelStatic.style.opacity = (1 - gone).toFixed(3);
-        panelStatic.style.transform = `scale(${(1 + 0.06 * gone).toFixed(4)})`;
-      }
-    } else {
-      const e = ss(p, 0.02, 0.72);          // shared parting progress
-      const drift = 112 * e;                // % of each panel's own width
-      if (panelLeft) panelLeft.style.transform = `translateX(${(-drift).toFixed(3)}%)`;
-      if (panelRight) panelRight.style.transform = `translateX(${drift.toFixed(3)}%)`;
+    lastP = p;
+    if (sceneBase) {
+      const zoom = 1 + 0.16 * ss(p, 0, 0.85);
+      sceneBase.style.transform = `scale(${zoom.toFixed(4)})`;
     }
-    paintShowcase(p);
+    if (sceneVeil) sceneVeil.style.opacity = ss(p, 0.18, 0.75).toFixed(3);
+    if (showcase) {
+      const rise = ss(p, 0.2, 0.78);
+      const opacity = easeOutCubic(rise);
+      const scale = 0.66 + 0.34 * easeOutCubic(rise);
+      showcase.style.opacity = opacity.toFixed(3);
+      showcase.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(4)})`;
+      showcase.style.pointerEvents = opacity > 0.5 ? "auto" : "none";
+    }
     if (cue) cue.style.opacity = (1 - smooth(p, 0.0, 0.12)).toFixed(3);
   };
 
   const resetHero = () => {
-    [panelLeft, panelRight, panelStatic].forEach((el) => {
-      if (!el) return;
-      el.style.opacity = "";
-      el.style.transform = "";
-    });
+    if (sceneBase) sceneBase.style.transform = "";
+    if (sceneVeil) sceneVeil.style.opacity = "";
     if (showcase) {
       showcase.style.opacity = "";
       showcase.style.transform = "";
@@ -90,7 +81,9 @@
 
   const paintNav = (scrollY) => {
     if (!nav) return;
-    nav.classList.toggle("is-stuck", scrollY > heroLen);
+    const pastHero = scrollY > heroLen;
+    nav.classList.toggle("is-stuck", pastHero);
+    nav.classList.toggle("over-dark", !pastHero && lastP > 0.45);
   };
 
   /* ------------------------------------------------------------
@@ -191,7 +184,7 @@
   initReveals();
   initVideo();
 
-  const heroEnabled = hero && showcase && (panelLeft || panelStatic) && !reduced.matches;
+  const heroEnabled = hero && sceneBase && showcase && !reduced.matches;
 
   if (heroEnabled) {
     measureHero();

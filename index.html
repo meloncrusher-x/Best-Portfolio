@@ -33,9 +33,12 @@
   <section class="hero" id="top" aria-label="Introduction">
     <div class="hero-pin">
 
-      <div class="stage" role="img" aria-label="Two marble figures — a man on the left and a winged angel on the right — reaching towards each other over a sunlit valley">
-
-        <img class="panel-static" src="assets/hero-tall.webp" alt="" draggable="false" aria-hidden="true">
+      <div class="scene" role="img" aria-label="Two monumental white-marble statues — a man on the left and a winged angel on the right — reaching towards each other above sunlit green hills and distant blue mountains">
+        <picture>
+          <source media="(max-aspect-ratio: 3/4)" srcset="assets/hero-tall.webp">
+          <img class="scene-base" id="sceneBase" src="assets/hero-master.webp" alt="" draggable="false">
+        </picture>
+        <div class="scene-veil" id="sceneVeil" aria-hidden="true"></div>
 
         <div class="showcase" id="heroShowcase">
           <a class="showcase-media" href="#featured" data-scroll aria-label="Scroll to the featured film">
@@ -45,9 +48,6 @@
             </span>
           </a>
         </div>
-
-        <img class="panel panel-left" src="assets/hero-left-statue-panel.webp" alt="" draggable="false" aria-hidden="true">
-        <img class="panel panel-right" src="assets/hero-right-angel-panel.webp" alt="" draggable="false" aria-hidden="true">
       </div>
 
       <div class="scroll-cue" id="scrollCue" aria-hidden="true"><span></span>Scroll</div>
