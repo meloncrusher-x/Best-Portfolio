@@ -30,7 +30,7 @@ Static site: no frameworks, no build step, no dependencies. Just `index.html`,
 
 1. **Showreel** — drop your cut at `assets/showreel.mp4` (H.264 MP4, ~60–90s).
    Until then the frame shows a graceful "Your showreel lives here" card.
-   The poster is `assets/thumb-frequency.jpg` — replace to change it.
+   The poster is `assets/t-frequency.webp` — replace to change it.
 2. **Projects** — edit the `<article class="work-card">` blocks in `index.html`:
    thumbnail, title, year, meta line, and *the result metric* (real numbers convert
    far better than adjectives). Set `data-cat` to one of:
@@ -41,7 +41,7 @@ Static site: no frameworks, no build step, no dependencies. Just `index.html`,
 5. **Testimonials & stats** — swap in real quotes and real counts.
 6. **About** — the two paragraphs under "Shifat Ahmed".
 7. **Art** — every image in `assets/` is AI-generated and yours to keep or replace.
-   `hands.jpg` is the hero (2048×1536, 4:3). If you swap it, update the spark
+   `hands.webp` is the hero (1600×1200, 4:3). If you swap it, update the spark
    anchor fractions in `js/main.js` (`IMG.fx`, `IMG.fy` — the fingertip position
    as a fraction of image width/height).
 

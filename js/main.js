@@ -172,7 +172,7 @@
   const ctx = canvas.getContext("2d");
 
   /* image geometry — hands.jpg is 4:3; the baked spark sits at these fractions */
-  const IMG = { w: 2048, h: 1536, fx: 0.5078, fy: 0.4544 };
+  const IMG = { w: 1600, h: 1200, fx: 0.5078, fy: 0.4544 };
 
   let W = 0, H = 0, DPR = 1, anchor = { x: 0, y: 0 }, heroP = 0;
 
