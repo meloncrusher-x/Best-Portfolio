@@ -1,67 +1,72 @@
-# SHIFAT AHMED — Video Editor Portfolio
+# Shifat Ahmed — Video Editor Portfolio
 
-A single-page, scroll-driven portfolio built around one idea: **"The Creation of a Film."**
-Two hands — the client's and the craft — reach for each other under a spark. As you
-scroll, the hands slowly part and the spark rises into the showreel.
+An editorial, art-directed one-page portfolio. It opens on Michelangelo's
+*The Creation of Adam* — as you scroll, the two figures part and the featured
+film emerges from between their fingertips. Warm ivory paper, near-black ink,
+a restrained burgundy accent, Fraunces + Manrope.
 
-Static site: no frameworks, no build step, no dependencies. Just `index.html`,
-`css/style.css`, `js/main.js` and `assets/`.
+No frameworks, no build step. Plain HTML/CSS/JS.
 
----
+## Structure
 
-## Structure (what clients look for, in order)
+```
+index.html          the whole page (nav → hero → featured film → work → about → contact)
+css/style.css       design system + layout + hero scroll states
+js/main.js          hero scroll engine, reveals, parallax, video controls
+assets/             images (WebP) + favicon + og image
+```
 
-| Section | Why it's there |
-|---|---|
-| Hero | Name, niche line, two CTAs **above the fold**, trust numbers |
-| Showreel | Rises out of the hero — the spark *becomes* the reel |
-| Selected Work | 6 projects, filterable, each with **role · deliverable · tools · result** |
-| Stats | Views generated, projects, turnaround — proof, not adjectives |
-| Process | 4 movements, sets expectations, pre-answers "how do we work?" |
-| Testimonials | Third-party proof |
-| Services | 3 transparent tiers with starting prices |
-| About | Positioning + toolkit + client types |
-| FAQ | Kills the last objections before the inbox |
-| Contact | Form (composes an email), direct address, socials |
+## Replace the sample content
 
----
+Everything you are meant to edit lives in `index.html` and is marked with
+sample notes on the page itself:
 
-## Make it yours (10 minutes)
+- **Featured film** — title, description, meta line, and the video file.
+  Drop your reel at `assets/showreel.mp4` (H.264 MP4 is the safest web
+  format). Until then the page shows a styled "your film lives here" panel.
+- **Selected work** — five `<a class="work-item">` blocks. Swap the
+  `assets/t-*.webp` thumbnails, the titles, and the category lines. Keep the
+  `wi-a … wi-e` classes: they carry the editorial grid proportions.
+- **About** — the two paragraphs and the tools line.
+- **Contact** — replace `hello@shifatahmed.com` and the four `#` social
+  links with real URLs.
 
-1. **Showreel** — drop your cut at `assets/showreel.mp4` (H.264 MP4, ~60–90s).
-   Until then the frame shows a graceful "Your showreel lives here" card.
-   The poster is `assets/t-frequency.webp` — replace to change it.
-2. **Projects** — edit the `<article class="work-card">` blocks in `index.html`:
-   thumbnail, title, year, meta line, and *the result metric* (real numbers convert
-   far better than adjectives). Set `data-cat` to one of:
-   `commercial / music / documentary / narrative / corporate / fashion`.
-3. **Contact** — search for `hello@shifatahmed.com` and replace everywhere
-   (form action in `js/main.js`, plus the visible link).
-4. **Socials** — the `href="#"` links in the contact section.
-5. **Testimonials & stats** — swap in real quotes and real counts.
-6. **About** — the two paragraphs under "Shifat Ahmed".
-7. **Art** — every image in `assets/` is AI-generated and yours to keep or replace.
-   `hands.webp` is the hero (1600×1200, 4:3). If you swap it, update the spark
-   anchor fractions in `js/main.js` (`IMG.fx`, `IMG.fy` — the fingertip position
-   as a fraction of image width/height).
+There are intentionally no fake clients, statistics or testimonials.
+
+## Swapping the hero painting
+
+The hero uses `assets/creation-wide.webp` (desktop, 2560×1162) and
+`assets/creation-tall.webp` (portrait crop for narrow screens). Both are
+derived from the same source painting, so the scroll choreography works on
+both. If you ever replace the painting:
+
+1. Regenerate both crops **with the same aspect ratios** (2560/1162 and
+   1232/1397) so the stage framing is preserved.
+2. Find the fingertip gap: `gapX` = horizontal position of the gap as a
+   fraction of image width, `gapY` = vertical position as a fraction of
+   height.
+3. Update three places:
+   - `css/style.css` — `.showcase { left / top }` (currently `50.2%` / `34.9%`)
+     and the two `.layer-left` / `.layer-right` mask gradients, which split
+     just around `gapX` (currently `49.9% → 53.4%` and `46.9% → 50.4%`).
+   - `assets/og.jpg` — regenerate the social card so the gap sits centre.
+
+## Local preview
+
+Any static server works:
+
+```bash
+python3 -m http.server 8080
+# → http://localhost:8080
+```
 
 ## Deploy
 
-Any static host works:
+Push to GitHub and enable **Settings → Pages → Deploy from branch → main /
+(root)**. The site is fully static, so no build configuration is needed.
 
-- **GitHub Pages** — push, then *Settings → Pages → deploy from branch*.
-- **Netlify / Vercel** — drag-and-drop the folder, or connect the repo. No build command, output dir = root.
+## Accessibility & motion
 
-## Performance & accessibility notes
-
-- Fonts load from Google Fonts with `display=swap`; system serif/sans fallbacks are declared.
-- Below-fold images are `loading="lazy"` and pre-compressed (30–120 KB each).
-- All hero motion honors `prefers-reduced-motion`; touch devices skip cursor/parallax/magnetism.
-- Semantic landmarks, alt text, focusable controls, no layout-shifting animation.
-- The film-grain overlay is a pure CSS/SVG data-URI — no image request.
-
-## Fonts
-
-- **Cinzel** — display (the Renaissance voice)
-- **Cormorant Garamond** — italic accents
-- **Manrope** — UI and body
+- Semantic landmarks, skip link, focus-visible styles, alt text on imagery.
+- `prefers-reduced-motion` collapses the pinned hero into a static painting
+  and disables reveals/parallax.
