@@ -1,8 +1,8 @@
 /* ============================================================
    SHIFAT AHMED — portfolio interactions
-   1. Pinned hero: the painted figures part on scroll and the
-      featured film emerges from behind them.
-   2. Nav state against the artwork extent.
+   1. Pinned hero: two marble statue panels slide apart on scroll
+      and the featured film emerges from behind them.
+   2. Nav state against the hero extent.
    3. Scroll reveals + gentle parallax.
    4. Featured video controls with a graceful missing-file state.
    All motion is skipped under prefers-reduced-motion.
@@ -17,20 +17,19 @@
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const narrow = window.matchMedia("(max-width: 720px)");
+  const narrow = window.matchMedia("(max-aspect-ratio: 3/4)");
 
   const root = document.documentElement;
   root.style.scrollPaddingTop = "96px";
 
   /* ------------------------------------------------------------
-     1. Hero — The Creation
+     1. Hero — the two panels
      ------------------------------------------------------------ */
   const hero = document.querySelector(".hero");
-  const layerLeft = document.querySelector(".layer-left");
-  const layerRight = document.querySelector(".layer-right");
-  const ambience = document.querySelector(".ambience");
+  const panelLeft = document.querySelector(".panel-left");
+  const panelRight = document.querySelector(".panel-right");
+  const panelStatic = document.querySelector(".panel-static");
   const showcase = document.getElementById("heroShowcase");
-  const caption = document.getElementById("heroCaption");
   const cue = document.getElementById("scrollCue");
 
   let heroLen = 1;
@@ -42,53 +41,45 @@
     heroLen = hero ? Math.max(hero.offsetHeight - vh, 1) : 1;
   };
 
+  const paintShowcase = (p) => {
+    const rise = ss(p, 0.15, 0.72);
+    const opacity = easeOutCubic(rise);
+    const scale = 0.62 + 0.38 * easeOutCubic(rise);
+    if (!showcase) return;
+    showcase.style.opacity = opacity.toFixed(3);
+    showcase.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(4)})`;
+    showcase.style.pointerEvents = opacity > 0.5 ? "auto" : "none";
+  };
+
   const paintHero = (p) => {
-    const mobile = narrow.matches;
-    const leftDrift = mobile ? -6.5 : -10.5;  // % of stage width
-    const rightDrift = mobile ? 4.2 : 6.2;
-
-    const e = ss(p, 0.02, 0.68);              // parting progress
-    const spread = 1 + 0.05 * e;              // artwork swells as it frames the edges
-    const fade = 1 - ss(p, 0.55, 0.87);       // layers dissolve late
-    const rise = ss(p, 0.15, 0.75);           // showcase emergence
-    const showOpacity = easeOutCubic(rise);
-    const showScale = 0.55 + 0.45 * easeOutCubic(rise);
-
-    if (layerLeft) {
-      layerLeft.style.opacity = fade.toFixed(3);
-      layerLeft.style.transform =
-        `translateX(${(leftDrift * e).toFixed(3)}%) scale(${spread.toFixed(4)})`;
+    if (narrow.matches) {
+      /* mobile: single seam-centred crop dissolves as the film rises */
+      if (panelStatic) {
+        const gone = ss(p, 0.06, 0.55);
+        panelStatic.style.opacity = (1 - gone).toFixed(3);
+        panelStatic.style.transform = `scale(${(1 + 0.06 * gone).toFixed(4)})`;
+      }
+    } else {
+      const e = ss(p, 0.02, 0.72);          // shared parting progress
+      const drift = 112 * e;                // % of each panel's own width
+      if (panelLeft) panelLeft.style.transform = `translateX(${(-drift).toFixed(3)}%)`;
+      if (panelRight) panelRight.style.transform = `translateX(${drift.toFixed(3)}%)`;
     }
-    if (layerRight) {
-      layerRight.style.opacity = fade.toFixed(3);
-      layerRight.style.transform =
-        `translateX(${(rightDrift * e).toFixed(3)}%) scale(${spread.toFixed(4)})`;
-    }
-    if (ambience) ambience.style.opacity = (0.55 * fade).toFixed(3);
-    if (showcase) {
-      showcase.style.opacity = showOpacity.toFixed(3);
-      showcase.style.transform =
-        `translate(-50%, -50%) scale(${showScale.toFixed(4)})`;
-      showcase.style.pointerEvents = showOpacity > 0.5 ? "auto" : "none";
-    }
-    const chromeFade = 1 - smooth(p, 0.0, 0.12);
-    if (caption) caption.style.opacity = chromeFade.toFixed(3);
-    if (cue) cue.style.opacity = chromeFade.toFixed(3);
+    paintShowcase(p);
+    if (cue) cue.style.opacity = (1 - smooth(p, 0.0, 0.12)).toFixed(3);
   };
 
   const resetHero = () => {
-    [layerLeft, layerRight].forEach((el) => {
+    [panelLeft, panelRight, panelStatic].forEach((el) => {
       if (!el) return;
       el.style.opacity = "";
       el.style.transform = "";
     });
-    if (ambience) ambience.style.opacity = "";
     if (showcase) {
       showcase.style.opacity = "";
       showcase.style.transform = "";
       showcase.style.pointerEvents = "";
     }
-    if (caption) caption.style.opacity = "";
     if (cue) cue.style.opacity = "";
   };
 
@@ -99,10 +90,7 @@
 
   const paintNav = (scrollY) => {
     if (!nav) return;
-    const pastPainting = heroActive && scrollY > heroLen * 0.72;
-    const pastHero = scrollY > heroLen;
-    nav.classList.toggle("on-ivory", pastPainting || pastHero);
-    nav.classList.toggle("is-stuck", pastHero);
+    nav.classList.toggle("is-stuck", scrollY > heroLen);
   };
 
   /* ------------------------------------------------------------
@@ -203,7 +191,7 @@
   initReveals();
   initVideo();
 
-  const heroEnabled = hero && layerLeft && layerRight && showcase && !reduced.matches;
+  const heroEnabled = hero && showcase && (panelLeft || panelStatic) && !reduced.matches;
 
   if (heroEnabled) {
     measureHero();

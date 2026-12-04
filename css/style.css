@@ -74,10 +74,9 @@ code { font-family: ui-monospace, monospace; font-size: .85em; color: var(--acce
   position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
   display: flex; align-items: baseline; justify-content: space-between;
   padding: 26px var(--gutter);
-  color: var(--paper);
+  color: var(--ink);
   transition: color .5s, background .5s, padding .5s, box-shadow .5s;
 }
-.nav.on-ivory { color: var(--ink); }
 .nav.is-stuck {
   background: rgba(243, 238, 227, .92);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -98,10 +97,10 @@ code { font-family: ui-monospace, monospace; font-size: .85em; color: var(--acce
 .nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
 
 /* ============================================================
-   HERO — the pinned painting
+   HERO — two marble panels over the sunlit valley
    ============================================================ */
 
-.hero { height: 300vh; position: relative; background: var(--plaster); }
+.hero { height: 300vh; position: relative; background: var(--paper); }
 .hero-pin {
   position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
   display: flex; align-items: center; justify-content: center;
@@ -110,25 +109,39 @@ code { font-family: ui-monospace, monospace; font-size: .85em; color: var(--acce
 .stage {
   position: relative;
   width: 100vw; max-width: none;
-  aspect-ratio: 2560 / 1162;
-  max-height: 74vh;
-  margin-top: -4vh;
+  aspect-ratio: 1672 / 941;
+  max-height: 78vh;
+  margin-top: -3vh;
 }
 @media (max-aspect-ratio: 3/4) {
-  .stage { aspect-ratio: 1232 / 1397; max-height: 66vh; max-width: 108vw; margin-top: -8vh; }
+  .stage { aspect-ratio: 1232 / 1397; max-height: 62vh; max-width: 108vw; margin-top: -6vh; }
 }
 
-.stage picture, .stage img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.stage img { object-fit: fill; user-select: none; }
+/* mobile: one seam-centred crop that dissolves on scroll */
+.panel-static { display: none; }
+@media (max-aspect-ratio: 3/4) {
+  .panel-static {
+    display: block; position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: fill;
+    z-index: 3; will-change: transform, opacity; user-select: none;
+  }
+}
 
-/* atmosphere behind the painting — a blurred extension of the artwork itself */
-.ambience { position: absolute; inset: -6%; }
-.ambience img { object-fit: cover; filter: blur(34px) saturate(.92) brightness(.96); opacity: .55; }
-.ambience::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 42%, transparent 40%, rgba(31, 26, 20, .34) 100%); }
+/* the two sliding statue panels (desktop + tablet) */
+.panel {
+  display: block; position: absolute; top: 0; height: 100%;
+  width: 50.2%; object-fit: fill;
+  z-index: 3; will-change: transform; user-select: none;
+}
+.panel-left  { left: 0;  object-position: left center; }
+.panel-right { right: 0; object-position: right center; }
+@media (max-aspect-ratio: 3/4) {
+  .panel { display: none; }
+}
 
 /* the emerging film */
 .showcase {
-  position: absolute; left: 50.2%; top: 34.9%;
+  position: absolute; left: 50%; top: 40%;
   transform: translate(-50%, -50%);
   z-index: 2; opacity: 0; pointer-events: none;
   will-change: transform, opacity;
@@ -153,35 +166,13 @@ code { font-family: ui-monospace, monospace; font-size: .85em; color: var(--acce
 .showcase-play svg { width: 42%; margin-left: 6%; }
 .showcase-media:hover .showcase-play { transform: translate(-50%, -50%) scale(1.09); background: var(--paper); }
 
-/* the two painted halves */
-.layer { position: absolute; inset: 0; z-index: 3; will-change: transform, opacity; }
-.layer picture, .layer img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.layer img { object-fit: fill; user-select: none; }
-.layer-left {
-  -webkit-mask-image: linear-gradient(to right, #000 49.9%, transparent 53.4%);
-          mask-image: linear-gradient(to right, #000 49.9%, transparent 53.4%);
-}
-.layer-right {
-  -webkit-mask-image: linear-gradient(to right, transparent 46.9%, #000 50.4%);
-          mask-image: linear-gradient(to right, transparent 46.9%, #000 50.4%);
-}
-
-.hero-caption {
-  position: absolute; left: var(--gutter); bottom: 4.5vh; z-index: 4;
-  font-size: .82rem; color: rgba(243, 238, 227, .85);
-  text-shadow: 0 1px 12px rgba(20, 15, 10, .5);
-  will-change: opacity, transform;
-}
-.hero-caption em { font-size: .95em; }
-
 .scroll-cue {
   position: absolute; left: 50%; bottom: 4vh; transform: translateX(-50%);
   z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 10px;
-  color: rgba(243, 238, 227, .85); font-size: .78rem;
-  text-shadow: 0 1px 12px rgba(20, 15, 10, .5);
+  color: var(--muted); font-size: .78rem;
   will-change: opacity;
 }
-.scroll-cue span { width: 1px; height: 42px; background: rgba(243, 238, 227, .8); display: block; animation: cue 2s var(--ease) infinite; }
+.scroll-cue span { width: 1px; height: 42px; background: var(--plaster); display: block; animation: cue 2s var(--ease) infinite; }
 @keyframes cue {
   0% { transform: scaleY(0); transform-origin: top; }
   45% { transform: scaleY(1); transform-origin: top; }

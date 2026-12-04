@@ -1,9 +1,10 @@
 # Shifat Ahmed — Video Editor Portfolio
 
-An editorial, art-directed one-page portfolio. It opens on Michelangelo's
-*The Creation of Adam* — as you scroll, the two figures part and the featured
-film emerges from between their fingertips. Warm ivory paper, near-black ink,
-a restrained burgundy accent, Fraunces + Manrope.
+An editorial, art-directed one-page portfolio. It opens on two marble
+figures — a man and a winged angel — reaching towards each other. As you
+scroll, the two statue panels slide apart and the featured film emerges from
+between them. Warm ivory paper, near-black ink, a restrained burgundy accent,
+Fraunces + Manrope.
 
 No frameworks, no build step. Plain HTML/CSS/JS.
 
@@ -33,23 +34,26 @@ sample notes on the page itself:
 
 There are intentionally no fake clients, statistics or testimonials.
 
-## Swapping the hero painting
+## Swapping the hero artwork
 
-The hero uses `assets/creation-wide.webp` (desktop, 2560×1162) and
-`assets/creation-tall.webp` (portrait crop for narrow screens). Both are
-derived from the same source painting, so the scroll choreography works on
-both. If you ever replace the painting:
+The hero is built from the supplied marble-statue asset pack:
 
-1. Regenerate both crops **with the same aspect ratios** (2560/1162 and
-   1232/1397) so the stage framing is preserved.
-2. Find the fingertip gap: `gapX` = horizontal position of the gap as a
-   fraction of image width, `gapY` = vertical position as a fraction of
-   height.
-3. Update three places:
-   - `css/style.css` — `.showcase { left / top }` (currently `50.2%` / `34.9%`)
-     and the two `.layer-left` / `.layer-right` mask gradients, which split
-     just around `gapX` (currently `49.9% → 53.4%` and `46.9% → 50.4%`).
-   - `assets/og.jpg` — regenerate the social card so the gap sits centre.
+- `assets/hero-left-statue-panel.webp` — left half (836×941)
+- `assets/hero-right-angel-panel.webp` — right half (836×941)
+- `assets/hero-tall.webp` — seam-centred portrait crop for narrow screens
+  (1232×1397)
+- `assets/hero-master.webp` — the full 1672×941 composition (reference)
+
+The two panels are exact non-overlapping halves of the master. They sit
+side-by-side at the top of the page (seam at the horizontal centre) and slide
+outwards on scroll while the film panel rises from behind them. On narrow
+screens the two-panel animation is replaced by the single portrait crop,
+which dissolves on scroll instead.
+
+To replace the artwork: provide two panels that reconstruct a master at the
+centre seam, keep the master aspect ratio (1672/941) or update
+`.stage { aspect-ratio }` in `css/style.css` to match, and regenerate
+`hero-tall.webp` (centre the crop on the meeting hands) and `assets/og.jpg`.
 
 ## Local preview
 
