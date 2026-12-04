@@ -36,24 +36,25 @@ There are intentionally no fake clients, statistics or testimonials.
 
 ## Swapping the hero artwork
 
-The hero is built from the supplied marble-statue asset pack:
+The hero is built from layered derivatives of the supplied marble-statue
+artwork:
 
-- `assets/hero-left-statue-panel.webp` — left half (836×941)
-- `assets/hero-right-angel-panel.webp` — right half (836×941)
-- `assets/hero-tall.webp` — seam-centred portrait crop for narrow screens
-  (1232×1397)
-- `assets/hero-master.webp` — the full 1672×941 composition (reference)
+- `assets/landscape-plate.webp` — the landscape with the statues removed
+  (1672×941); stays fixed during the scroll
+- `assets/statue-left.webp` / `assets/statue-right.webp` — transparent
+  statue cutouts (836×941 each) that slide apart on scroll
+- `assets/plate-tall.webp`, `assets/statue-left-tall.webp`,
+  `assets/statue-right-tall.webp` — the same three layers cropped to the
+  central 830px column for narrow screens
 
-The two panels are exact non-overlapping halves of the master. They sit
-side-by-side at the top of the page (seam at the horizontal centre) and slide
-outwards on scroll while the film panel rises from behind them. On narrow
-screens the two-panel animation is replaced by the single portrait crop,
-which dissolves on scroll instead.
+At rest the cutouts sit exactly over their positions in the plate, so the
+frame reconstructs the full supplied composition. On scroll the figures slide
+outward while the film rises from behind them at the fingertip point.
 
-To replace the artwork: provide two panels that reconstruct a master at the
-centre seam, keep the master aspect ratio (1672/941) or update
-`.stage { aspect-ratio }` in `css/style.css` to match, and regenerate
-`hero-tall.webp` (centre the crop on the meeting hands) and `assets/og.jpg`.
+To replace the artwork you need the same three layers (plate + two cutouts);
+keep the master aspect ratio (1672/941) or update `.scene-canvas` in
+`css/style.css` to match, regenerate the tall variants (centre the crop on
+the meeting hands), and regenerate `assets/og.jpg`.
 
 ## Local preview
 

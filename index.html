@@ -30,23 +30,38 @@
   </header>
 
   <!-- ============ HERO — THE CREATION ============ -->
-  <section class="hero" id="top" aria-label="Introduction">
+  <section class="hero" id="top" aria-label="Introduction — two marble statues reaching towards each other above a sunlit valley">
     <div class="hero-pin">
 
-      <div class="scene" role="img" aria-label="Two monumental white-marble statues — a man on the left and a winged angel on the right — reaching towards each other above sunlit green hills and distant blue mountains">
-        <picture>
-          <source media="(max-aspect-ratio: 3/4)" srcset="assets/hero-tall.webp">
-          <img class="scene-base" id="sceneBase" src="assets/hero-master.webp" alt="" draggable="false">
-        </picture>
-        <div class="scene-veil" id="sceneVeil" aria-hidden="true"></div>
+      <div class="scene">
+        <div class="scene-canvas" aria-hidden="true">
+          <picture class="scene-plate">
+            <source media="(max-aspect-ratio: 3/4)" srcset="assets/plate-tall.webp">
+            <img id="sceneBase" src="assets/landscape-plate.webp" alt="" draggable="false">
+          </picture>
+          <div class="scene-veil" id="sceneVeil"></div>
 
-        <div class="showcase" id="heroShowcase">
-          <a class="showcase-media" href="#featured" data-scroll aria-label="Scroll to the featured film">
-            <img src="assets/t-frequency.webp" alt="Preview of the featured film — a performer silhouetted in red and gold stage light" draggable="false">
-            <span class="showcase-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M9 6.5v11l9-5.5-9-5.5z" fill="currentColor"/></svg>
-            </span>
-          </a>
+          <div class="showcase" id="heroShowcase">
+            <a class="showcase-media" href="#featured" data-scroll aria-label="Scroll to the featured film">
+              <img src="assets/t-frequency.webp" alt="Preview of the featured film — a performer silhouetted in red and gold stage light" draggable="false">
+              <span class="showcase-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M9 6.5v11l9-5.5-9-5.5z" fill="currentColor"/></svg>
+              </span>
+            </a>
+          </div>
+
+          <div class="figure figure-left" id="figLeft">
+            <picture>
+              <source media="(max-aspect-ratio: 3/4)" srcset="assets/statue-left-tall.webp">
+              <img src="assets/statue-left.webp" alt="" draggable="false">
+            </picture>
+          </div>
+          <div class="figure figure-right" id="figRight">
+            <picture>
+              <source media="(max-aspect-ratio: 3/4)" srcset="assets/statue-right-tall.webp">
+              <img src="assets/statue-right.webp" alt="" draggable="false">
+            </picture>
+          </div>
         </div>
       </div>
 

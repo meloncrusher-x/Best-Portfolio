@@ -100,8 +100,9 @@ code { font-family: ui-monospace, monospace; font-size: .85em; color: var(--acce
 
 /* ============================================================
    HERO — two marble statues above the sunlit valley
-   Full-bleed composition. On scroll the scene recedes and the
-   film emerges at the point where the fingertips meet.
+   Layered composition: fixed landscape plate, two transparent
+   statue cutouts that slide apart on scroll, and the film
+   emerging between them from behind the figures.
    ============================================================ */
 
 .hero { height: 300vh; position: relative; background: var(--paper); }
@@ -109,22 +110,32 @@ code { font-family: ui-monospace, monospace; font-size: .85em; color: var(--acce
   position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
 }
 
-.scene { position: absolute; inset: 0; }
-.scene picture, .scene-base {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 42%;
-  will-change: transform, opacity; user-select: none;
+.scene { position: absolute; inset: 0; overflow: hidden; }
+
+/* the composition canvas — always covers the viewport, centred */
+.scene-canvas {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: max(100vw, calc(100svh * (1672 / 941)));
+  aspect-ratio: 1672 / 941;
+}
+@media (max-aspect-ratio: 3/4) {
+  .scene-canvas { width: max(100vw, calc(100svh * (830 / 941))); aspect-ratio: 830 / 941; }
 }
 
-/* cinematic dim that lifts as the film takes over — never fully opaque,
-   so the statues and landscape stay framing the video at the edges */
+.scene-plate, .scene-plate img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.scene-plate img { object-fit: fill; will-change: transform; user-select: none; }
+
+/* cinematic dim on the landscape as the film takes over — never
+   fully opaque, so the scene always stays present behind everything */
 .scene-veil {
   position: absolute; inset: 0; z-index: 1; opacity: 0;
   background: radial-gradient(95% 85% at 50% 40%, rgba(28, 24, 19, .48) 0%, rgba(28, 24, 19, .62) 70%, rgba(28, 24, 19, .72) 100%);
   will-change: opacity;
 }
 
-/* the emerging film */
+/* the emerging film — above the veil, behind the statues */
 .showcase {
   position: absolute; left: 50%; top: 40%;
   transform: translate(-50%, -50%);
@@ -153,6 +164,18 @@ code { font-family: ui-monospace, monospace; font-size: .85em; color: var(--acce
 }
 .showcase-play svg { width: 42%; margin-left: 6%; }
 .showcase-media:hover .showcase-play { transform: translate(-50%, -50%) scale(1.09); background: var(--paper); }
+
+/* the two transparent statue cutouts */
+.figure {
+  position: absolute; top: 0; height: 100%; width: 50.15%;
+  z-index: 3; will-change: transform;
+}
+.figure-left { left: 0; }
+.figure-right { right: 0; }
+.figure picture, .figure img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.figure img { object-fit: fill; user-select: none; }
 
 .scroll-cue {
   position: absolute; left: 50%; bottom: 4vh; transform: translateX(-50%);

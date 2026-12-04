@@ -23,15 +23,15 @@
 
   /* ------------------------------------------------------------
      1. Hero — one continuous cinematic sequence
-        The full landscape-with-statues composition recedes and the
-        film emerges at the point where the fingertips meet.
-        (When transparent statue cutouts + a clean landscape plate
-        become available, the base can be split into fixed landscape
-        + independent statue layers without changing this contract.)
+        The landscape plate stays fixed; the two marble statue
+        cutouts slide apart; the film emerges from behind them at
+        the point where the fingertips meet.
      ------------------------------------------------------------ */
   const hero = document.querySelector(".hero");
   const sceneBase = document.getElementById("sceneBase");
   const sceneVeil = document.getElementById("sceneVeil");
+  const figLeft = document.getElementById("figLeft");
+  const figRight = document.getElementById("figRight");
   const showcase = document.getElementById("heroShowcase");
   const cue = document.getElementById("scrollCue");
 
@@ -47,13 +47,17 @@
 
   const paintHero = (p) => {
     lastP = p;
+    const e = ss(p, 0.02, 0.72);            // shared parting progress
+    const drift = 112 * e;                  // % of each figure's own width
+    if (figLeft) figLeft.style.transform = `translateX(${(-drift).toFixed(3)}%)`;
+    if (figRight) figRight.style.transform = `translateX(${drift.toFixed(3)}%)`;
     if (sceneBase) {
-      const zoom = 1 + 0.16 * ss(p, 0, 0.85);
+      const zoom = 1 + 0.05 * e;            // landscape breathes back gently
       sceneBase.style.transform = `scale(${zoom.toFixed(4)})`;
     }
-    if (sceneVeil) sceneVeil.style.opacity = ss(p, 0.18, 0.75).toFixed(3);
+    if (sceneVeil) sceneVeil.style.opacity = ss(p, 0.15, 0.7).toFixed(3);
     if (showcase) {
-      const rise = ss(p, 0.2, 0.78);
+      const rise = ss(p, 0.18, 0.75);
       const opacity = easeOutCubic(rise);
       const scale = 0.66 + 0.34 * easeOutCubic(rise);
       showcase.style.opacity = opacity.toFixed(3);
@@ -64,6 +68,7 @@
   };
 
   const resetHero = () => {
+    [figLeft, figRight].forEach((el) => { if (el) el.style.transform = ""; });
     if (sceneBase) sceneBase.style.transform = "";
     if (sceneVeil) sceneVeil.style.opacity = "";
     if (showcase) {
@@ -184,7 +189,7 @@
   initReveals();
   initVideo();
 
-  const heroEnabled = hero && sceneBase && showcase && !reduced.matches;
+  const heroEnabled = hero && sceneBase && figLeft && figRight && showcase && !reduced.matches;
 
   if (heroEnabled) {
     measureHero();
